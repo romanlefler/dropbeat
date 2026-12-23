@@ -25,6 +25,7 @@ ZIP		     := $(DIST)/$(NAME)-v$(VERSION).zip
 POT			 := $(PO)/$(UUID).pot
 MOS          := $(POFILES:$(PO)/%.po=$(BUILD)/locale/%/LC_MESSAGES/$(UUID).mo)
 
+TSC    := ./node_modules/.bin/tsc
 ESLINT := $(shell command -v eslint 2>/dev/null)
 
 # Packages should use make DESTDIR=... for packaging
@@ -72,7 +73,7 @@ ts: $(BUILD)/extension.js
 # Build files with tsc
 $(BUILD)/extension.js $(BUILD)/resources.js: $(SRCS) ./node_modules/.package-lock.json
 	@printf -- 'NEEDED: tsc\n'
-	tsc
+	$(TSC)
 	@touch $(BUILD)/extension.js
 	if ! grep -qF 'const inserted' $(BUILD)/resources.js; then \
 		f=$$(mktemp); \
