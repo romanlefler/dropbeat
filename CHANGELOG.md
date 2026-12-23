@@ -1,4 +1,15 @@
 
+# v51.0.1
+
+## Bug Fixes
+
+- Fixed certain UI elements failing to appear on GNOME 51
+- Disabling the extension no longer waits on temporary file cleanup, getting rid of errors on disable
+
+## Translations
+
+- Italian
+
 # v51.0.0
 
 ## Features
