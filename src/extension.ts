@@ -131,7 +131,7 @@ export default class DropbeatExtension extends Extension {
     /**
      * Called by GNOME Extensions when this extension is disabled.
      */
-    async disable() : Promise<void> {
+    disable() : void {
         this.#mediaChangeSerial++;
         if(this.#timeoutSettingsHandler !== undefined) {
             this.#gsettings.disconnect(this.#timeoutSettingsHandler);
@@ -159,7 +159,7 @@ export default class DropbeatExtension extends Extension {
 
         this.#gsettings = undefined!;
 
-        await cleanTempDir();
+        cleanTempDir().catch(e => console.error(`Dropbeat: Failed to clean temp dir: ${e}`));
     }
 
     #createIndicator() : void {
