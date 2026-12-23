@@ -22,6 +22,7 @@ import St from 'gi://St';
 import { gettext as _g } from "./gettext.js"
 import { ModalDialog } from "resource:///org/gnome/shell/ui/modalDialog.js";
 import { spawnAsync } from "./imgprocessing.js";
+import { boxOrientation } from "./boxOrientation.js";
 
 function paragraph(text : string, ...formatArgs : string[]) : St.Label {
     const label = new St.Label({
@@ -60,7 +61,7 @@ class MagickDialog extends ModalDialog {
         this.contentLayout.add_child(titleLabel);
 
         const box = new St.BoxLayout({
-            vertical: true,
+            ...boxOrientation(true),
             style_class: "dialog-content",
             x_expand: true,
             y_expand: true,
@@ -96,7 +97,7 @@ class MagickDialog extends ModalDialog {
         box.add_child(spacer);
 
         const buttonBox = new St.BoxLayout({
-            vertical: false,
+            ...boxOrientation(false),
             x_expand: true,
             y_expand: false,
             x_align: Clutter.ActorAlign.FILL,

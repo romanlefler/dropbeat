@@ -28,6 +28,7 @@ import { gettext as _g } from "./gettext.js";
 import { getStandardCover, getBlurredCover, mvToLocation, BannedImageFormatError } from "./imgprocessing.js";
 import { WndBus } from "./wndbus.js";
 import { IconThemeResolver } from "./iconTheme.js";
+import { boxOrientation } from "./boxOrientation.js";
 
 function getScreenSize() : { w : number, h : number} {
     const monitor = Main.layoutManager.primaryMonitor;
@@ -153,7 +154,7 @@ export class Popup {
 
         const box = new St.BoxLayout({
             style_class: "dropbeat-card",
-            vertical: true,
+            ...boxOrientation(true),
             x_expand: true,
             y_expand: true
         });
@@ -289,7 +290,7 @@ export class Popup {
 
     private static createControlsBar() {
         const bar = new St.BoxLayout({
-            vertical: false,
+            ...boxOrientation(false),
             height: 40,
             x_expand: true,
             y_expand: false,
@@ -375,7 +376,7 @@ export class Popup {
         });
         const bar = new St.BoxLayout({
             style_class: "dropbeat-progress-bar",
-            vertical: false,
+            ...boxOrientation(false),
             reactive: true,
             track_hover: true,
             x_expand: true,

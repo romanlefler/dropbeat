@@ -30,6 +30,7 @@ import { keybindingSetup, keybindingCleanup } from "./keybinding.js";
 import { WndBus } from "./wndbus.js";
 import { ensureMagick } from "./prereqs.js";
 import { cleanTempDir, setupTempDir } from "./imgprocessing.js";
+import { boxOrientation } from "./boxOrientation.js";
 
 export default class DropbeatExtension extends Extension {
 
@@ -165,7 +166,7 @@ export default class DropbeatExtension extends Extension {
     #createIndicator() : void {
         const indic = new PanelMenu.Button(0, "Dropbeat", false);
         const layout = new St.BoxLayout({
-            vertical: false
+            ...boxOrientation(false)
         });
 
         this.#panelIcon = new St.Icon({
@@ -223,10 +224,14 @@ export default class DropbeatExtension extends Extension {
             }
             return;
         }
-        if(!this.#indicator) this.#createIndicator();
+        try {
+            if(!this.#indicator) this.#createIndicator();
 
-        this.#currentPlayer = name;
-        this.#popup?.updateGui(name, info);
+            this.#currentPlayer = name;
+            this.#popup?.updateGui(name, info);
+        } catch(e) {
+            console.error(`Dropbeat: Failed to show media player ${name}: ${e}\n${(e as Error)?.stack ?? ""}`);
+        }
     }
 
 }
