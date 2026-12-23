@@ -66,6 +66,7 @@ export class WndBus {
                                 break;
                             case "Gjs-Critical":
                                 console.error(msg);
+                                break;
                             default:
                                 console.warn(msg);
                         }
