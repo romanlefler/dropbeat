@@ -46,7 +46,6 @@ export function on1stAllocation(w : Gtk.Widget, fn : (this : Gtk.Widget, aw: num
 export function setRawMargin(w : Gtk.Widget, m : number[]) : void {
     if(m.length !== 4) throw new Error("Invalid raw margin.");
 
-    console.log(`Setting margin: ${m}`);
     if(!isNaN(m[0])) w.marginTop = m[0];
     if(!isNaN(m[1])) w.marginEnd = m[1];
     if(!isNaN(m[2])) w.marginBottom = m[2];
