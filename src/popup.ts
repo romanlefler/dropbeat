@@ -22,7 +22,8 @@ import Meta from "gi://Meta";
 import St from "gi://St";
 import * as PopupMenu from "resource:///org/gnome/shell/ui/popupMenu.js";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
-import { ExtensionMetadata } from "resource:///org/gnome/shell/extensions/extension.js";
+import * as BoxPointer from "resource:///org/gnome/shell/ui/boxpointer.js";
+import type { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import { PlayerInfo } from "./mpris.js";
 import { gettext as _g } from "./gettext.js";
 import { getStandardCover, getBlurredCover, mvToLocation, BannedImageFormatError } from "./imgprocessing.js";
@@ -44,30 +45,31 @@ function vSpacer(px : number) {
 
 // Widget must have reactive and track_hover true
 function setPointer(widget : Clutter.Actor) : void {
-    //@ts-ignore
     if(widget.set_cursor_type) {
         // GNOME 50 & 51
-        //@ts-ignore
         widget.set_cursor_type(Clutter.CursorType.POINTER);
-    } else if(global?.display?.set_cursor) {
-        // GNOME 46 & 47 use a different kinda cursor
-        // GNOME 48 & GNOME 49 use another
-        const pointerCursor = "POINTER" in Meta.Cursor
-            ? Meta.Cursor.POINTER
-            : (Meta.Cursor as unknown as { POINTING_HAND: Meta.Cursor }).POINTING_HAND;
-
-        widget.connect("enter-event", () => {
-            global.display.set_cursor(pointerCursor);
-        });
-        widget.connect("leave-event", () => {
-            global.display.set_cursor(Meta.Cursor.DEFAULT);
-        });
+        return;
     }
+
+    // GNOME 46–49 set the cursor on the display. GNOME 48 renamed POINTING_HAND.
+    const display = global?.display as (Meta.Display & { set_cursor(cursor : Meta.Cursor) : void }) | undefined;
+    if(!display?.set_cursor) return;
+    const cursor = Meta.Cursor as typeof Meta.Cursor & {
+        DEFAULT : Meta.Cursor;
+        POINTER? : Meta.Cursor;
+        POINTING_HAND : Meta.Cursor;
+    };
+    widget.connect("enter-event", () => {
+        display.set_cursor(cursor.POINTER ?? cursor.POINTING_HAND);
+    });
+    widget.connect("leave-event", () => {
+        display.set_cursor(cursor.DEFAULT);
+    });
 }
 
 interface PopupCtorArgs {
     menu : PopupMenu.PopupMenu;
-    metadata : ExtensionMetadata;
+    metadata : Extension["metadata"];
     wndBus : WndBus;
     gSettings : Gio.Settings;
     mediaTogglePause : (name : string) => Promise<void>;
@@ -91,7 +93,7 @@ export class Popup {
     #mediaRaise : (name : string) => void;
 
     #wndBus : WndBus;
-    #metadata : ExtensionMetadata;
+    #metadata : Extension["metadata"];
     #coverUri : string | null = null;
     #stdCoverPath : string = "";
     #blurCoverPath : string = "";
@@ -106,7 +108,7 @@ export class Popup {
     #cardBox : St.BoxLayout;
 
     #coverBin : St.Widget;
-    #coverImg : St.Widget;
+    #coverImg : St.Button;
     #title : St.Button;
     #artist : St.Label;
 
@@ -177,7 +179,7 @@ export class Popup {
             this.#coverBin.set_size(width, width);
         });
         this.#coverImg.connect("clicked", () => {
-            a.menu.close(true);
+            a.menu.close(BoxPointer.PopupAnimation.SLIDE);
             this.#wndBus.wndFullscreen({
                 title: this.#titleText,
                 album: this.#albumText,
@@ -203,7 +205,7 @@ export class Popup {
         this.#title.connect("clicked", () => {
             const name = this.#playerName;
             if(name) {
-                this.#menu.close(true);
+                this.#menu.close(BoxPointer.PopupAnimation.SLIDE);
                 this.#mediaRaise(name);
             }
         });

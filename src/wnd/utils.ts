@@ -29,8 +29,8 @@ export function on1stAllocation(w : Gtk.Widget, fn : (this : Gtk.Widget, aw: num
     w.connect("map", () => {
         w.add_tick_callback(() =>
         {
-            const aw = w.parent.get_width();
-            const ah = w.parent.get_height();
+            const aw = w.parent?.get_width() ?? 0;
+            const ah = w.parent?.get_height() ?? 0;
 
             if(aw > 0 && ah > 0)
             {

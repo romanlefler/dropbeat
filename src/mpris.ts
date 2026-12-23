@@ -231,11 +231,11 @@ export async function mediaQueryPlayer(name : string) : Promise<PlayerInfo | nul
         const capturedAt = new Date();
         return {
             title: str(meta["xesam:title"]),
-            artists: meta["xesam:artist"]?.deep_unpack() ?? null,
+            artists: meta["xesam:artist"]?.deep_unpack() as string[] ?? null,
             album: str(meta["xesam:album"]),
             trackN: i32(meta["xesam:trackNumber"]),
             discN: i32(meta["xesam:discNumber"]),
-            genres: meta["xesam:genre"]?.deep_unpack() ?? null,
+            genres: meta["xesam:genre"]?.deep_unpack() as string[] ?? null,
             release: date ? new Date(date) : null,
             artUrl: str(meta["mpris:artUrl"]),
             seconds: sec ? sec / 1000000 : null,
