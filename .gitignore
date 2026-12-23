@@ -4,3 +4,5 @@ dist/
 .cache/
 node_modules/
 
+po/*.pot
+
