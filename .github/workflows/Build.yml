@@ -1,0 +1,32 @@
+name: 'Build'
+
+on:
+    workflow_dispatch:
+    pull_request:
+        types: [ 'opened' ]
+        branches: [ 'master', 'stable' ]
+        paths:
+        - '**.po'
+        - '**.js'
+        - '**.ts'
+        - '**.svg'
+        - '**.xml'
+        - '**.json'
+        - '**.css'
+        - 'Makefile'
+    push:
+        branches:
+          - 'master'
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+        - uses: actions/checkout@v3
+        - uses: actions/setup-node@v4
+          with:
+            node-version: '24'
+        - run: sudo apt-get install gettext gjs
+        - run: npm install
+        - run: make
+        - run: make clean
