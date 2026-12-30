@@ -2,6 +2,12 @@
 
 Dropbeat is a GNOME shell extension that shows a cool card to control your media player. Supports GNOME 46–51.
 
+[![GNOME Extensions](https://img.shields.io/badge/GNOME_Extensions-Install-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/9019/dropbeat/)
+[![Downloads](https://img.shields.io/gnome-extensions/dt/dropbeat%40romanlefler.com?logo=gnome&logoColor=white&label=Downloads)](https://extensions.gnome.org/extension/9019/dropbeat/)
+[![GNOME Shell](https://img.shields.io/badge/GNOME_Shell-46--51-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/9019/dropbeat/)
+[![License](https://img.shields.io/github/license/romanlefler/dropbeat?label=License)](https://github.com/romanlefler/dropbeat/blob/master/LICENSE)
+[![Languages](https://img.shields.io/badge/Languages-2-blue)](https://github.com/romanlefler/dropbeat/tree/master/po)
+
 ![Screenshot](./docs/assets/screenshot.png)
 
 Screenshot uses art from [Magnific](https://www.magnific.com/free-vector/gradient-album-cover-template_49658978.htm).
