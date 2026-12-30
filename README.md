@@ -17,7 +17,7 @@ GNOME 51 unstable is now supported in the development copy.
 ## Features
 
 - View album art, track title, and artist name
-- Play, pause, skip, and seek with the animated progress bar (UNRELEASED)
+- Play, pause, skip, and seek with the animated progress bar
 - Works with any MPRIS player such as Firefox, Spotify, VLC, etc.
 - Click the Album Art to open a fullscreen pop-up
 - Configurable global shortcut to toggle open the card
